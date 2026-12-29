@@ -9,6 +9,7 @@
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
+    <link rel="icon" href="./Logo.png">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         body {
@@ -214,13 +215,82 @@
     </footer>
 
     <!-- Script Kecil untuk Tanggal & Ikon -->
-    <script>
-        lucide.createIcons();
+    <script src="./config.js"></script>
+<script>
+  (function () {
+    const cfg = window.PORTAL_CONFIG;
+    if (!cfg) return;
 
-        // Menampilkan tanggal otomatis dalam bahasa Indonesia
-        const opsiTanggal = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-        document.getElementById('tanggal-hari-ini').textContent = new Date().toLocaleDateString('id-ID', opsiTanggal);
-        document.getElementById('tahun-ini').textContent = new Date().getFullYear();
-    </script>
+    const aksenMap = {
+      orange:  { border: "border-l-orange-500",  icon: "bg-orange-100 text-orange-600" },
+      emerald: { border: "border-l-emerald-500", icon: "bg-emerald-100 text-emerald-600" },
+      sky:     { border: "border-l-sky-500",     icon: "bg-sky-100 text-sky-600" },
+      rose:    { border: "border-l-rose-500",    icon: "bg-rose-100 text-rose-600" },
+      fuchsia: { border: "border-l-fuchsia-500", icon: "bg-fuchsia-100 text-fuchsia-600" },
+      indigo:  { border: "border-l-indigo-500",  icon: "bg-indigo-100 text-indigo-600" }
+    };
+
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el && val !== undefined) el.textContent = val;
+    };
+
+    const logoEl = document.getElementById("logo-sekolah");
+    if (logoEl && cfg.sekolah?.logoPath) logoEl.src = cfg.sekolah.logoPath;
+
+    setText("badge-sekolah", cfg.sekolah?.badge);
+    setText("tagline-sekolah", cfg.sekolah?.tagline);
+    setText("label-pengumuman", cfg.pengumuman?.label);
+    setText("judul-pengumuman", cfg.pengumuman?.judul);
+    setText("deskripsi-pengumuman", cfg.pengumuman?.deskripsi);
+    setText("catatan-judul", cfg.pengumuman?.catatanJudul);
+    setText("catatan-isi", cfg.pengumuman?.catatanIsi);
+
+    const grid = document.getElementById("grid-modul");
+    const countBadge = document.getElementById("jumlah-modul");
+    const modulList = Array.isArray(cfg.modul) ? cfg.modul : [];
+    if (countBadge) countBadge.textContent = `${modulList.length} Modul Disiapkan`;
+
+    if (grid) {
+      grid.innerHTML = modulList.map((m) => {
+        const theme = aksenMap[m.aksen] || aksenMap.sky;
+        const aktif = Boolean(m.url && m.url.trim());
+        const badgeClass = aktif
+          ? "bg-emerald-100 text-emerald-700"
+          : "bg-slate-100 text-slate-500";
+        const badgeText = aktif ? (m.status || "Aktif") : (m.status || "Segera Hadir");
+        const actionHtml = aktif
+          ? `<a href="${m.url}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 mt-4 text-xs font-bold text-sky-700 hover:text-sky-900">
+                 Buka Modul <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+               </a>`
+          : "";
+
+        return `
+          <div class="glass-card rounded-2xl p-5 shadow-sm hover:shadow-md transition-all border-l-4 ${theme.border} flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div class="p-2.5 ${theme.icon} rounded-xl">
+                  <i data-lucide="${m.ikon || "layers"}" class="w-6 h-6"></i>
+                </div>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 ${badgeClass} rounded-full">${badgeText}</span>
+              </div>
+              <h4 class="font-bold text-slate-900 text-base">${m.judul}</h4>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">${m.deskripsi}</p>
+            </div>
+            ${actionHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    const opsiTanggal = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
+    setText("tanggal-hari-ini", new Date().toLocaleDateString("id-ID", opsiTanggal));
+    setText("tahun-ini", String(new Date().getFullYear()));
+    setText("owner-copyright", cfg.sekolah?.copyrightOwner);
+
+    if (window.lucide) window.lucide.createIcons();
+  })();
+</script>
 </body>
 </html>
