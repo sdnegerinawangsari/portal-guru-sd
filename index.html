@@ -8,8 +8,9 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Favicon -->
+    <link rel="icon" id="favicon-sekolah" href="./Logo.png">
     <!-- Lucide Icons -->
-    <link rel="icon" href="./Logo.png">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         body {
@@ -27,44 +28,44 @@
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col justify-between">
 
-   <!-- HEADER RESMI SEKOLAH (SATU LOGO KIRI, JUDUL TENGAH) -->
-<header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
-        <div class="grid grid-cols-[auto_1fr_auto] items-center gap-4">
+    <!-- HEADER RESMI SEKOLAH -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
+            <div class="grid grid-cols-[auto_1fr_auto] items-center gap-4">
 
-            <!-- Logo Kiri -->
-            <div class="flex-shrink-0">
-                <img src="./Logo.png" alt="Logo SD N Nawangsari"
-                     class="w-14 h-14 sm:w-20 sm:h-20 object-contain drop-shadow-sm transition-transform hover:scale-105"
-                     onerror="this.onerror=null; this.style.display='none';">
+                <!-- Logo Kiri -->
+                <div class="flex-shrink-0">
+                    <img id="logo-sekolah" src="./Logo.png" alt="Logo SD N Nawangsari"
+                         class="w-14 h-14 sm:w-20 sm:h-20 object-contain drop-shadow-sm transition-transform hover:scale-105"
+                         onerror="this.onerror=null; this.style.display='none';">
+                </div>
+
+                <!-- Identitas Tengah -->
+                <div class="text-center">
+                    <span id="badge-sekolah" class="inline-block px-3 py-1 mb-1 text-[11px] sm:text-xs font-bold tracking-wider uppercase text-sky-700 bg-sky-100 rounded-full">
+                        Sistem Informasi &amp; Administrasi Digital
+                    </span>
+                    <h1 class="text-lg sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
+                        <span id="nama-sekolah">SD N NAWANGSARI</span>
+                        <span id="subnama-sekolah" class="text-emerald-600">&quot;BERSEMI&quot;</span>
+                    </h1>
+                    <p id="tagline-sekolah" class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
+                        Portal Terpadu Perangkat Pembelajaran &amp; Administrasi Guru
+                    </p>
+                </div>
+
+                <!-- Penyeimbang Kanan -->
+                <div class="w-14 sm:w-20" aria-hidden="true"></div>
+
             </div>
-
-            <!-- Identitas Tengah -->
-            <div class="text-center">
-                <span class="inline-block px-3 py-1 mb-1 text-[11px] sm:text-xs font-bold tracking-wider uppercase text-sky-700 bg-sky-100 rounded-full">
-                    Sistem Informasi &amp; Administrasi Digital
-                </span>
-                <h1 class="text-lg sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
-                    SD N NAWANGSARI <span class="text-emerald-600">&quot;BERSEMI&quot;</span>
-                </h1>
-                <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
-                    Portal Terpadu Perangkat Pembelajaran &amp; Administrasi Guru
-                </p>
-            </div>
-
-            <!-- Penyeimbang Kanan (agar judul tetap presisi di tengah) -->
-            <div class="w-14 sm:w-20 aria-hidden="true"></div>
-
         </div>
-    </div>
-</header>
+    </header>
 
     <!-- KONTEN UTAMA -->
     <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 w-full space-y-8">
 
         <!-- HERO BANNER & PAPAN PESAN ADMIN -->
         <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sky-600 via-blue-700 to-emerald-600 text-white shadow-xl p-6 sm:p-10">
-            <!-- Dekorasi Latar -->
             <div class="absolute -right-16 -top-16 w-64 h-64 bg-white/10 rounded-full blur-2xl"></div>
             <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-emerald-400/20 rounded-full blur-2xl"></div>
 
@@ -72,17 +73,15 @@
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-white/20">
                         <span class="w-2 h-2 rounded-full bg-emerald-300 animate-ping"></span>
-                        Papan Informasi & Pesan Pengembang
+                        <span id="label-pengumuman">Papan Informasi &amp; Pesan Pengembang</span>
                     </div>
                     <span id="tanggal-hari-ini" class="text-xs sm:text-sm text-sky-100 font-medium"></span>
                 </div>
 
-                <h2 class="text-2xl sm:text-3xl font-bold leading-snug mb-3">
+                <h2 id="judul-pengumuman" class="text-2xl sm:text-3xl font-bold leading-snug mb-3">
                     Selamat Datang di Ruang Kerja Digital Guru
                 </h2>
-                <p class="text-sky-50 text-sm sm:text-base leading-relaxed max-w-3xl mb-6">
-                    Portal ini dirancang sebagai pusat penghubung berbagai aplikasi administrasi pembelajaran SD N Nawangsari. Seluruh modul seperti <strong>Prota, Promes, Generator Modul Ajar (RPP), Bank Soal, dan LKPD Digital</strong> sedang dalam tahap integrasi bertahap agar ringan dan mudah diakses dari perangkat apa pun.
-                </p>
+                <p id="deskripsi-pengumuman" class="text-sky-50 text-sm sm:text-base leading-relaxed max-w-3xl mb-6"></p>
 
                 <!-- Kotak Catatan / Pesan Khusus -->
                 <div class="bg-slate-900/30 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
@@ -90,123 +89,55 @@
                         <i data-lucide="megaphone" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h3 class="font-bold text-sm sm:text-base text-amber-200">Catatan Pembaruan Sistem (v1.0 - Tahap Awal)</h3>
-                        <p class="text-xs sm:text-sm text-slate-100 mt-1 leading-relaxed">
-                            Saat ini halaman portal utama sudah aktif. Menu-menu layanan administrasi di bawah ini akan segera dihubungkan ke masing-masing aplikasi eksternal secara bertahap. Silakan simpan alamat halaman ini (<em>Bookmark</em>) untuk memudahkan akses harian.
-                        </p>
+                        <h3 id="catatan-judul" class="font-bold text-sm sm:text-base text-amber-200"></h3>
+                        <p id="catatan-isi" class="text-xs sm:text-sm text-slate-100 mt-1 leading-relaxed"></p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- PRATINJAU MODUL (COMING SOON PLACEHOLDER) -->
+        <!-- DAFTAR MODUL (DIRENDER OTOMATIS DARI config.js) -->
         <section>
             <div class="flex items-center justify-between mb-5">
                 <div>
                     <h3 class="text-lg sm:text-xl font-bold text-slate-900">Rancangan Modul Administrasi</h3>
-                    <p class="text-xs sm:text-sm text-slate-500">Daftar layanan yang akan segera disematkan pada portal ini</p>
+                    <p class="text-xs sm:text-sm text-slate-500">Daftar layanan yang terhubung pada portal ini</p>
                 </div>
-                <span class="text-xs font-semibold px-3 py-1 bg-slate-200/70 text-slate-600 rounded-full">
-                    6 Modul Disiapkan
+                <span id="jumlah-modul" class="text-xs font-semibold px-3 py-1 bg-slate-200/70 text-slate-600 rounded-full">
+                    0 Modul
                 </span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-                
-                <!-- Card 1 -->
-                <div class="glass-card rounded-2xl p-5 shadow-sm hover:shadow-md transition-all border-l-4 border-l-orange-500">
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="p-2.5 bg-orange-100 text-orange-600 rounded-xl">
-                            <i data-lucide="calendar-days" class="w-6 h-6"></i>
-                        </div>
-                        <span class="text-[11px] font-bold px-2.5 py-0.5 bg-slate-100 text-slate-500 rounded-full">Segera Hadir</span>
-                    </div>
-                    <h4 class="font-bold text-slate-900 text-base">Program Tahunan (Prota)</h4>
-                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-                        Penyusunan distribusi alokasi waktu pembelajaran selama satu tahun ajaran secara otomatis.
-                    </p>
-                </div>
-
-                <!-- Card 2 -->
-                <div class="glass-card rounded-2xl p-5 shadow-sm hover:shadow-md transition-all border-l-4 border-l-emerald-500">
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="p-2.5 bg-emerald-100 text-emerald-600 rounded-xl">
-                            <i data-lucide="calendar-range" class="w-6 h-6"></i>
-                        </div>
-                        <span class="text-[11px] font-bold px-2.5 py-0.5 bg-slate-100 text-slate-500 rounded-full">Segera Hadir</span>
-                    </div>
-                    <h4 class="font-bold text-slate-900 text-base">Program Semester (Promes)</h4>
-                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-                        Pemetaan minggu efektif dan jadwal pelaksanaan materi per semester berbasis kalender pendidikan.
-                    </p>
-                </div>
-
-                <!-- Card 3 -->
-                <div class="glass-card rounded-2xl p-5 shadow-sm hover:shadow-md transition-all border-l-4 border-l-sky-500">
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="p-2.5 bg-sky-100 text-sky-600 rounded-xl">
-                            <i data-lucide="sparkles" class="w-6 h-6"></i>
-                        </div>
-                        <span class="text-[11px] font-bold px-2.5 py-0.5 bg-slate-100 text-slate-500 rounded-full">Segera Hadir</span>
-                    </div>
-                    <h4 class="font-bold text-slate-900 text-base">RPP / Modul Ajar Generator</h4>
-                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-                        Asisten penyusun draf Modul Ajar Kurikulum Merdeka lengkap dengan tujuan dan langkah pembelajaran.
-                    </p>
-                </div>
-
-                <!-- Card 4 -->
-                <div class="glass-card rounded-2xl p-5 shadow-sm hover:shadow-md transition-all border-l-4 border-l-rose-500">
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="p-2.5 bg-rose-100 text-rose-600 rounded-xl">
-                            <i data-lucide="library" class="w-6 h-6"></i>
-                        </div>
-                        <span class="text-[11px] font-bold px-2.5 py-0.5 bg-slate-100 text-slate-500 rounded-full">Segera Hadir</span>
-                    </div>
-                    <h4 class="font-bold text-slate-900 text-base">Bank Soal & Kisi-Kisi</h4>
-                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-                        Arsip soal evaluasi harian, PTS, PAS/SAS beserta kisi-kisi dan pedoman penskoran.
-                    </p>
-                </div>
-
-                <!-- Card 5 -->
-                <div class="glass-card rounded-2xl p-5 shadow-sm hover:shadow-md transition-all border-l-4 border-l-fuchsia-500">
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="p-2.5 bg-fuchsia-100 text-fuchsia-600 rounded-xl">
-                            <i data-lucide="tablet-smartphone" class="w-6 h-6"></i>
-                        </div>
-                        <span class="text-[11px] font-bold px-2.5 py-0.5 bg-slate-100 text-slate-500 rounded-full">Segera Hadir</span>
-                    </div>
-                    <h4 class="font-bold text-slate-900 text-base">LKPD Digital Interaktif</h4>
-                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-                        Lembar Kerja Peserta Didik berbasis web yang siap dibagikan dan dikerjakan siswa secara daring.
-                    </p>
-                </div>
-
-                <!-- Card 6 -->
-                <div class="glass-card rounded-2xl p-5 shadow-sm hover:shadow-md transition-all border-l-4 border-l-indigo-500">
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="p-2.5 bg-indigo-100 text-indigo-600 rounded-xl">
-                            <i data-lucide="folder-kanban" class="w-6 h-6"></i>
-                        </div>
-                        <span class="text-[11px] font-bold px-2.5 py-0.5 bg-slate-100 text-slate-500 rounded-full">Segera Hadir</span>
-                    </div>
-                    <h4 class="font-bold text-slate-900 text-base">Administrasi Kelas & Nilai</h4>
-                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-                        Tautan terintegrasi menuju daftar hadir, jurnal mengajar harian, dan rekapitulasi asesmen.
-                    </p>
-                </div>
-
-            </div>
+            <div id="grid-modul" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
         </section>
 
     </main>
+
+    <!-- MODAL EMBED (UNTUK MODUL DENGAN mode: "embed") -->
+    <div id="modal-embed" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-6">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-6xl h-[90vh] flex flex-col overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 bg-slate-50">
+                <h4 id="modal-embed-title" class="font-bold text-slate-800 text-sm sm:text-base truncate">Modul</h4>
+                <div class="flex items-center gap-2">
+                    <a id="modal-embed-ext" href="#" target="_blank" rel="noopener noreferrer"
+                       class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-sky-100 text-sky-700 hover:bg-sky-200 inline-flex items-center gap-1">
+                        Tab Baru <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                    <button id="modal-embed-close" type="button"
+                            class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-200">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+            <iframe id="modal-embed-frame" src="" class="w-full flex-1 border-0 bg-white" loading="lazy"></iframe>
+        </div>
+    </div>
 
     <!-- FOOTER -->
     <footer class="bg-white border-t border-slate-200 mt-12">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-500">
             <p class="font-medium text-slate-700">
-                &copy; <span id="tahun-ini"></span> SD N Nawangsari "BERSEMI". Hak Cipta Dilindungi.
+                &copy; <span id="tahun-ini"></span> <span id="owner-copyright">SD N Nawangsari &quot;BERSEMI&quot;</span>. Hak Cipta Dilindungi.
             </p>
             <p>
                 Dihosting melalui <span class="font-semibold text-slate-700">GitHub Pages</span> &bull; Portal Administrasi Guru
@@ -214,83 +145,139 @@
         </div>
     </footer>
 
-    <!-- Script Kecil untuk Tanggal & Ikon -->
+    <!-- KONFIGURASI & RENDER SCRIPT -->
     <script src="./config.js"></script>
-<script>
-  (function () {
-    const cfg = window.PORTAL_CONFIG;
-    if (!cfg) return;
+    <script>
+      (function () {
+        const cfg = window.PORTAL_CONFIG;
+        if (!cfg) return;
 
-    const aksenMap = {
-      orange:  { border: "border-l-orange-500",  icon: "bg-orange-100 text-orange-600" },
-      emerald: { border: "border-l-emerald-500", icon: "bg-emerald-100 text-emerald-600" },
-      sky:     { border: "border-l-sky-500",     icon: "bg-sky-100 text-sky-600" },
-      rose:    { border: "border-l-rose-500",    icon: "bg-rose-100 text-rose-600" },
-      fuchsia: { border: "border-l-fuchsia-500", icon: "bg-fuchsia-100 text-fuchsia-600" },
-      indigo:  { border: "border-l-indigo-500",  icon: "bg-indigo-100 text-indigo-600" }
-    };
+        const aksenMap = {
+          orange:  { border: "border-l-orange-500",  icon: "bg-orange-100 text-orange-600" },
+          emerald: { border: "border-l-emerald-500", icon: "bg-emerald-100 text-emerald-600" },
+          sky:     { border: "border-l-sky-500",     icon: "bg-sky-100 text-sky-600" },
+          rose:    { border: "border-l-rose-500",    icon: "bg-rose-100 text-rose-600" },
+          fuchsia: { border: "border-l-fuchsia-500", icon: "bg-fuchsia-100 text-fuchsia-600" },
+          indigo:  { border: "border-l-indigo-500",  icon: "bg-indigo-100 text-indigo-600" }
+        };
 
-    const setText = (id, val) => {
-      const el = document.getElementById(id);
-      if (el && val !== undefined) el.textContent = val;
-    };
+        const setText = (id, val) => {
+          const el = document.getElementById(id);
+          if (el && val !== undefined) el.textContent = val;
+        };
 
-    const logoEl = document.getElementById("logo-sekolah");
-    if (logoEl && cfg.sekolah?.logoPath) logoEl.src = cfg.sekolah.logoPath;
+        if (cfg.sekolah?.logoPath) {
+          const logoEl = document.getElementById("logo-sekolah");
+          const favEl = document.getElementById("favicon-sekolah");
+          if (logoEl) logoEl.src = cfg.sekolah.logoPath;
+          if (favEl) favEl.href = cfg.sekolah.logoPath;
+        }
 
-    setText("badge-sekolah", cfg.sekolah?.badge);
-    setText("tagline-sekolah", cfg.sekolah?.tagline);
-    setText("label-pengumuman", cfg.pengumuman?.label);
-    setText("judul-pengumuman", cfg.pengumuman?.judul);
-    setText("deskripsi-pengumuman", cfg.pengumuman?.deskripsi);
-    setText("catatan-judul", cfg.pengumuman?.catatanJudul);
-    setText("catatan-isi", cfg.pengumuman?.catatanIsi);
+        setText("badge-sekolah", cfg.sekolah?.badge);
+        setText("nama-sekolah", cfg.sekolah?.nama);
+        setText("subnama-sekolah", cfg.sekolah?.subNama);
+        setText("tagline-sekolah", cfg.sekolah?.tagline);
+        setText("label-pengumuman", cfg.pengumuman?.label);
+        setText("judul-pengumuman", cfg.pengumuman?.judul);
+        setText("deskripsi-pengumuman", cfg.pengumuman?.deskripsi);
+        setText("catatan-judul", cfg.pengumuman?.catatanJudul);
+        setText("catatan-isi", cfg.pengumuman?.catatanIsi);
 
-    const grid = document.getElementById("grid-modul");
-    const countBadge = document.getElementById("jumlah-modul");
-    const modulList = Array.isArray(cfg.modul) ? cfg.modul : [];
-    if (countBadge) countBadge.textContent = `${modulList.length} Modul Disiapkan`;
+        const grid = document.getElementById("grid-modul");
+        const countBadge = document.getElementById("jumlah-modul");
+        const modulList = Array.isArray(cfg.modul) ? cfg.modul : [];
+        const aktifCount = modulList.filter((m) => m.url && m.url.trim()).length;
 
-    if (grid) {
-      grid.innerHTML = modulList.map((m) => {
-        const theme = aksenMap[m.aksen] || aksenMap.sky;
-        const aktif = Boolean(m.url && m.url.trim());
-        const badgeClass = aktif
-          ? "bg-emerald-100 text-emerald-700"
-          : "bg-slate-100 text-slate-500";
-        const badgeText = aktif ? (m.status || "Aktif") : (m.status || "Segera Hadir");
-        const actionHtml = aktif
-          ? `<a href="${m.url}" target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 mt-4 text-xs font-bold text-sky-700 hover:text-sky-900">
-                 Buka Modul <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-               </a>`
-          : "";
+        if (countBadge) {
+          countBadge.textContent = aktifCount > 0
+            ? `${aktifCount}/${modulList.length} Modul Aktif`
+            : `${modulList.length} Modul Disiapkan`;
+        }
 
-        return `
-          <div class="glass-card rounded-2xl p-5 shadow-sm hover:shadow-md transition-all border-l-4 ${theme.border} flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <div class="p-2.5 ${theme.icon} rounded-xl">
-                  <i data-lucide="${m.ikon || "layers"}" class="w-6 h-6"></i>
+        if (grid) {
+          grid.innerHTML = modulList.map((m) => {
+            const theme = aksenMap[m.aksen] || aksenMap.sky;
+            const aktif = Boolean(m.url && m.url.trim());
+            const badgeClass = aktif
+              ? "bg-emerald-100 text-emerald-700"
+              : "bg-slate-100 text-slate-500";
+            const badgeText = aktif
+              ? (m.status && m.status !== "Segera Hadir" ? m.status : "Aktif")
+              : (m.status || "Segera Hadir");
+
+            let actionHtml = "";
+            if (aktif && m.mode === "embed") {
+              actionHtml = `
+                <button type="button"
+                  data-embed-url="${m.url}"
+                  data-embed-title="${m.judul}"
+                  class="btn-open-embed inline-flex items-center gap-1.5 mt-4 text-xs font-bold text-sky-700 hover:text-sky-900">
+                  Buka di Portal <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                </button>`;
+            } else if (aktif) {
+              actionHtml = `
+                <a href="${m.url}" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 mt-4 text-xs font-bold text-sky-700 hover:text-sky-900">
+                  Buka Modul <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>`;
+            }
+
+            return `
+              <div class="glass-card rounded-2xl p-5 shadow-sm hover:shadow-md transition-all border-l-4 ${theme.border} flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <div class="p-2.5 ${theme.icon} rounded-xl">
+                      <i data-lucide="${m.ikon || "layers"}" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-[11px] font-bold px-2.5 py-0.5 ${badgeClass} rounded-full">${badgeText}</span>
+                  </div>
+                  <h4 class="font-bold text-slate-900 text-base">${m.judul}</h4>
+                  <p class="text-xs text-slate-500 mt-1 leading-relaxed">${m.deskripsi}</p>
                 </div>
-                <span class="text-[11px] font-bold px-2.5 py-0.5 ${badgeClass} rounded-full">${badgeText}</span>
+                ${actionHtml}
               </div>
-              <h4 class="font-bold text-slate-900 text-base">${m.judul}</h4>
-              <p class="text-xs text-slate-500 mt-1 leading-relaxed">${m.deskripsi}</p>
-            </div>
-            ${actionHtml}
-          </div>
-        `;
-      }).join("");
-    }
+            `;
+          }).join("");
+        }
 
-    const opsiTanggal = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
-    setText("tanggal-hari-ini", new Date().toLocaleDateString("id-ID", opsiTanggal));
-    setText("tahun-ini", String(new Date().getFullYear()));
-    setText("owner-copyright", cfg.sekolah?.copyrightOwner);
+        // Kontrol Modal Embed
+        const modal = document.getElementById("modal-embed");
+        const modalTitle = document.getElementById("modal-embed-title");
+        const modalFrame = document.getElementById("modal-embed-frame");
+        const modalExt = document.getElementById("modal-embed-ext");
+        const modalClose = document.getElementById("modal-embed-close");
 
-    if (window.lucide) window.lucide.createIcons();
-  })();
-</script>
+        document.addEventListener("click", (e) => {
+          const btn = e.target.closest(".btn-open-embed");
+          if (!btn || !modal) return;
+          const url = btn.getAttribute("data-embed-url");
+          const title = btn.getAttribute("data-embed-title");
+          modalTitle.textContent = title || "Modul";
+          modalFrame.src = url;
+          modalExt.href = url;
+          modal.classList.remove("hidden");
+        });
+
+        const closeModal = () => {
+          if (!modal) return;
+          modal.classList.add("hidden");
+          modalFrame.src = "";
+        };
+
+        if (modalClose) modalClose.addEventListener("click", closeModal);
+        if (modal) {
+          modal.addEventListener("click", (e) => {
+            if (e.target === modal) closeModal();
+          });
+        }
+
+        const opsiTanggal = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
+        setText("tanggal-hari-ini", new Date().toLocaleDateString("id-ID", opsiTanggal));
+        setText("tahun-ini", String(new Date().getFullYear()));
+        setText("owner-copyright", cfg.sekolah?.copyrightOwner);
+
+        if (window.lucide) window.lucide.createIcons();
+      })();
+    </script>
 </body>
 </html>
