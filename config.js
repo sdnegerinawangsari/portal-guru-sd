@@ -1,9 +1,10 @@
 window.PORTAL_CONFIG = {
   sekolah: {
     badge: "Sistem Informasi & Administrasi Digital",
-    nama: 'SD N NAWANGSARI "BERSEMI"',
+    nama: 'SD N NAWANGSARI',
+    subNama: '"BERSEMI"',
     tagline: "Portal Terpadu Perangkat Pembelajaran & Administrasi Guru",
-    logoPath: "./logo.png",
+    logoPath: "./Logo.png",
     copyrightOwner: 'SD N Nawangsari "BERSEMI"'
   },
   pengumuman: {
@@ -15,8 +16,8 @@ window.PORTAL_CONFIG = {
     catatanIsi:
       "Pengumuman dan tautan modul kini diatur melalui config.js. Modul yang belum aktif otomatis tampil sebagai 'Segera Hadir' sampai URL-nya diisi."
   },
-  // Isi `url` dengan link eksternal (Google Drive, Streamlit, Form, dll.) saat modul siap.
-  // Mode buka: "tab" (buka tab baru) atau "embed" (untuk tahap iframe berikutnya).
+  // Isi `url` dengan link aplikasi saat modul siap.
+  // Mode buka: "tab" (buka tab baru) atau "embed" (buka di dalam modal iframe).
   modul: [
     {
       id: "prota",
